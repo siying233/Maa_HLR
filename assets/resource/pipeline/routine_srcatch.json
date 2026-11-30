@@ -56,6 +56,7 @@
             "速写_选择一个地方",
             "速写_一键收集",
             "速写工具_不足",
+            "速写泡泡",
             "速写_开始"
         ],
         "pre_delay": 800,
@@ -214,15 +215,101 @@
             }
         },
         "action": {
-            "type": "Click",
+            "type": "DoNothing",
             "param": {}
         },
         "next": [
-            "灵感"
+            "点击_速写泡泡1"
         ],
         "pre_delay": 800,
         "post_delay": 800,
         "focus": "速写泡泡"
+    },
+    "速写泡泡不足": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "不足"
+                ],
+                "roi": [
+                    408,
+                    146,
+                    476,
+                    97
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing",
+            "param": {}
+        },
+        "next": [
+            "速写_开始"
+        ],
+        "pre_delay": 600,
+        "post_delay": 600,
+        "focus": "速写泡泡不足"
+    },
+    "点击_速写泡泡1": {
+        "recognition": {
+            "type": "DirectHit",
+            "param": {}
+        },
+        "action": {
+            "type": "Click",
+            "param": {"target": [518,432,11,7]}
+        },
+        "next": [
+            "速写泡泡不足",
+            "点击_速写泡泡2"
+        ],
+        "focus": "速写泡泡-造型"
+    },
+    "点击_速写泡泡2": {
+        "recognition": {
+            "type": "DirectHit",
+            "param": {}
+        },
+        "action": {
+            "type": "Click",
+            "param": {"target": [658,434,11,7]}
+        },
+        "next": [
+            "速写泡泡不足",
+            "点击_速写泡泡3"
+        ],
+        "focus": "速写泡泡-张力"
+    },
+    "点击_速写泡泡3": {
+        "recognition": {
+            "type": "DirectHit",
+            "param": {}
+        },
+        "action": {
+            "type": "Click",
+            "param": {"target": [784,438,11,7]}
+        },
+        "next": [
+            "速写泡泡不足",
+            "点击_速写泡泡4"
+        ],
+        "focus": "速写泡泡-情感"
+    },
+    "点击_速写泡泡4": {
+        "recognition": {
+            "type": "DirectHit",
+            "param": {}
+        },
+        "action": {
+            "type": "Click",
+            "param": {"target": [920,438,11,7]}
+        },
+        "next": [
+            "速写泡泡不足",
+            "点击_速写泡泡1"
+        ],
+        "focus": "速写泡泡-色彩"
     },
     "速写_一键收集": {
         "recognition": {
@@ -244,7 +331,7 @@
             "param": {}
         },
         "next": [
-            "速写_开始"
+            "速写泡泡"
         ],
         "pre_delay": 800,
         "post_delay": 800,
@@ -393,6 +480,29 @@
         "pre_delay": 600,
         "post_delay": 600
     },
+    "选择_赠送对象": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": ["司","艾","叶","路","罗"],
+                "roi": [
+                    280,
+                    166,
+                    793,
+                    410
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "确定速写赠送"
+        ],
+        "pre_delay": 600,
+        "post_delay": 600
+    },
+
     "确定速写赠送": {
         "recognition": {
             "type": "TemplateMatch",
@@ -711,7 +821,7 @@
             "param": {}
         },
         "next": [
-            "target1_海浪"
+            "target1_海浪_海边钓鱼"
         ],
         "pre_delay": 600,
         "post_delay": 600
@@ -1355,6 +1465,7 @@
             "param": {
                 "template": [
                     "scratch_sprits/briefcase_small.png",
+                    "scratch_sprits/briefcase_big.png"
                 ],
                 "threshold": 0.6,
                 "green_mask": true
@@ -1376,7 +1487,8 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "scratch_sprits/briefcase_small.png"
+                    "scratch_sprits/briefcase_small.png",
+                    "scratch_sprits/briefcase_big.png"
                 ],
                 "threshold": 0.6,
                 "green_mask": true
@@ -2097,6 +2209,50 @@
                 "template": [
                     "scratch_sprits/seagull.png",
                     "scratch_sprits/seagull_big.png"
+                    ],"threshold": 0.6
+                }
+            },
+            "action": {
+                "type": "TouchMove",
+                "param": {}
+            },
+            "next": [
+                "target3_贝壳",
+                "target3_力量"
+            ],
+            "pre_delay": 0,
+            "post_delay": 30,
+            "focus": "target2_海鸥"
+        },
+    "target1_海浪_海边钓鱼": {
+            "recognition": {
+                "type": "TemplateMatch",
+                "param": {
+                    "template": [
+                        "scratch_sprits/wave.png",
+                        "scratch_sprits/wave_mid.png",
+                        "scratch_sprits/wave_big.png"
+                    ],"threshold": 0.6
+                }
+            },
+            "action": {
+                "type": "TouchDown",
+                "param": {}
+            },
+            "next": [
+                "target2_海鸥_海边钓鱼"
+            ],
+            "pre_delay": 0,
+            "post_delay": 30,
+            "focus": "target1_海浪_海边钓鱼"
+        },
+    "target2_海鸥_海边钓鱼": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "scratch_sprits/seagull.png",
+                    "scratch_sprits/seagull_big.png"
                 ],"threshold": 0.6
             }
         },
@@ -2105,13 +2261,11 @@
             "param": {}
         },
         "next": [
-            "target3_贝壳",
-            "target3_力量",
             "target3_鲨鱼"
         ],
         "pre_delay": 0,
         "post_delay": 30,
-        "focus": "target2_海鸥"
+        "focus": "target2_海鸥_海边钓鱼"
     },
     "target3_力量": {
         "recognition": {
@@ -2120,7 +2274,7 @@
                 "template": [
                     "scratch_sprits/power.png",
                     "scratch_sprits/power_big.png"
-                ],"threshold": 0.6
+                ],"threshold": 0.64
             }
         },
         "action": {
@@ -2141,7 +2295,7 @@
                 "template": [
                     "scratch_sprits/power.png",
                     "scratch_sprits/power_big.png"
-                ],"threshold": 0.6
+                ],"threshold": 0.64
             }
         },
         "action": {
@@ -2161,6 +2315,7 @@
             "param": {
                 "template": [
                     "scratch_sprits/shark.png",
+                    "scratch_sprits/shark_small.png",
                     "scratch_sprits/shark_middle.png"
                 ],
                 "threshold": 0.6
@@ -2183,6 +2338,7 @@
             "param": {
                 "template": [
                     "scratch_sprits/shark.png",
+                    "scratch_sprits/shark_small.png",
                     "scratch_sprits/shark_middle.png"
                 ],"threshold": 0.6
             }

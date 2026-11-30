@@ -1,27 +1,30 @@
 {
     "if男主罗夏": {
         "max_hit": 5,
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "rorschach/rorschach_eyes_pinkshirt.png",
-                    "rorschach/rorschach_eyes_default.png",
-                    "rorschach/rorschach_eyes_zhi_zheng_guan.png",
-                    "rorschach/rorschach_eyes_shenqizhidi.png",
-                    "rorschach/rorschach_eyes_ruo_meng_xi.png"
-                ],
-                "roi": [
-                    155,
-                    77,
-                    600,
-                    297
-                ]
-            }
-        },
+        "recognition": "Or",
+                "any_of": [
+                    {
+                    "recognition": "TemplateMatch",
+                    "template": [
+                        "rorschach/rorschach_eyes_pinkshirt.png",
+                        "rorschach/rorschach_eyes_default.png",
+                        "rorschach/rorschach_eyes_zhi_zheng_guan.png",
+                        "rorschach/rorschach_eyes_shenqizhidi.png",
+                        "rorschach/rorschach_eyes_ruo_meng_xi.png"
+                    ],
+                    "roi":[155,77,600,297]
+                    },
+                    {
+                        "recognition": "TemplateMatch",
+                        "template": ["rorschach/qq_head.png"],
+                        "roi":[35,574,150,146]
+                    }
+                    ],
         "action": {
             "type": "Click",
-            "param": {}
+            "param": {
+                "target": [638,268,10,6]
+            }
         },
         "repeat_delay": 150,
         "repeat": 2,
@@ -36,10 +39,10 @@
     },
     "男主罗夏": {
         "max_hit": 5,
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
+        "recognition": "Or",
+        "any_of": [
+            {"recognition": "TemplateMatch",
+            "template": [
                     "rorschach/rorschach_eyes_pinkshirt.png",
                     "rorschach/rorschach_eyes_default.png",
                     "rorschach/rorschach_eyes_zhi_zheng_guan.png",
@@ -52,11 +55,16 @@
                     600,
                     297
                 ]
+            },
+            {
+            "recognition": "TemplateMatch",
+            "template": ["rorschach/qq_head.png"],
+            "roi":[35,574,150,146]
             }
-        },
+        ],
         "action": {
             "type": "Click",
-            "param": {}
+            "param": {"target": [638,268,10,6]}
         },
         "repeat_delay": 150,
         "repeat": 2,

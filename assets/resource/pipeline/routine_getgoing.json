@@ -91,6 +91,73 @@
         "post_delay": 800,
         "focus": "家门口"
     },
+    "已经_课后出行_界面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "课后出行"
+                ],
+                "roi": [
+                    69,
+                    8,
+                    240,
+                    70
+                ]
+            }
+        },
+        "action": {
+            "type": "DoNothing",
+            "param": {}
+        },
+        "pre_delay": 1800,
+        "post_delay": 1800,
+        "focus": "已经_课后出行_界面"
+    },
+    "点击_角色切换":{
+        "recognition": {
+            "type": "DirectHit"            
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [76,666,19,12]
+            }
+        },
+        "next": ["切换_指定角色"]
+    },
+     "切换_指定角色": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                   
+                    "rorschach/qq_head.png",
+
+                ],
+                "roi": [
+                    37,
+                    594,
+                    505,
+                    123
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {}
+        },
+        "next": [
+            "if男主路辰",
+            "if男主司岚",
+            "if男主叶瑄",
+            "if男主罗夏",
+            "if男主艾因"
+        ],
+        "pre_delay": 600,
+        "post_delay": 800,
+        "focus": "切换_指定角色"
+    },
     "赠礼窗口向下滚动":{
         "recognition": {
             "type": "DirectHit"            

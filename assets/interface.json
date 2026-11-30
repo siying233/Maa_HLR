@@ -79,7 +79,10 @@
         {
             "name": "🚶课后出行",
             "entry": "课后出行启动",
-            "default_check": true
+            "default_check": true,
+            "option": [
+                "赴约对象"
+            ]
         },
         {
             "name": "📅日程",
@@ -98,7 +101,7 @@
             "name": "🎨速写",
             "entry": "速写启动",
             "default_check": true,
-            "option": ["速写次数"]
+            "option": ["速写次数","赠送对象"]
         },
         {
             "name": "⭕日常领取",
@@ -154,6 +157,44 @@
     ],
     "import": ["preset_daily.json"], 
     "option": {
+        "赴约对象":{
+            "type": "select",
+            "cases": [
+                {
+                    "name": "默认"
+                },
+                {
+                    "name": "路辰",
+                    "pipeline_override": {
+                        "切换_指定角色":{"template": ["rorschach/qq_head.png"]}
+                    }
+                },
+                {
+                    "name": "司岚",
+                    "pipeline_override": {
+                        "切换_指定角色":{"template": ["clarence/qq_head.png"]}
+                    }
+                },
+                {
+                    "name": "叶瑄",
+                    "pipeline_override": {
+                        "切换_指定角色":{"template": ["emerald/qq_head.png"]}
+                    }
+                },
+                {
+                    "name": "罗夏",
+                    "pipeline_override": {
+                        "切换_指定角色":{"template": ["rorschach/qq_head.png"]}
+                    }
+                },
+                {
+                    "name": "艾因",
+                    "pipeline_override": {
+                        "切换_指定角色":{"template": ["ayn/qq_head.png"]}
+                    }
+                }
+            ]
+        },
         "日程二选择对象": {
             "type": "select",
             "cases": [
@@ -267,6 +308,7 @@
                 }
             ]
         },
+        
         "速写次数": {
             "cases": [
                 {
@@ -331,6 +373,48 @@
                             ],
                             "on_error": ["退出当前页面"]
                         }
+                    }
+                }
+                
+            ]
+        },
+        "赠送对象":{
+            "type": "select",
+            "cases": [
+                {"name": "随机"},
+                {"name": "路辰",
+                    "pipeline_override": {
+                        "速写_选择一个地方":{"template":["alkaid/bubble_alkaid.png"]},
+                        "速写赠送":{"next":["选择_赠送对象"]},
+                        "选择_赠送对象":{"expected":["路辰","路"]}
+                    }
+                },
+                {"name": "司岚",
+                    "pipeline_override": {
+                        "速写_选择一个地方":{"template":["clarence/bubble_clarence.png"]},
+                        "速写赠送":{"next":["选择_赠送对象"]},
+                        "选择_赠送对象":{"expected":["司岚","司"]}
+                    }
+                },
+                {"name": "叶瑄",
+                    "pipeline_override": {
+                        "速写_选择一个地方":{"template":["emerald/bubble_emerald.png"]},
+                        "速写赠送":{"next":["选择_赠送对象"]},
+                        "选择_赠送对象":{"expected":["叶瑄","叶"]}
+                    }
+                },
+                {"name": "罗夏",
+                    "pipeline_override": {
+                        "速写_选择一个地方":{"template":["rorschach/bubble_rorschach.png"]},
+                        "速写赠送":{"next":["选择_赠送对象"]},
+                        "选择_赠送对象":{"expected":["罗夏","罗"]}
+                    }
+                },
+                {"name": "艾因",
+                    "pipeline_override": {
+                        "速写_选择一个地方":{"template":["ayn/bubble_ayn.png"]},
+                        "速写赠送":{"next":["选择_赠送对象"]},
+                        "选择_赠送对象":{"expected":["艾因","艾"]}
                     }
                 }
                 
